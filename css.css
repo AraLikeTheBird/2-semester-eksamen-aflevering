@@ -1,16 +1,29 @@
 :root{
-    --fakeWhite:#f4f7fb;
+    --fakeWhite:#F4F7FB;
     --header: #1B5067;
+    --grey-textnIcons:#959BA8;
+    --tænkende:#5BC5E3;
+    --påvirkende:#F99F25;
+    --fremaddrivende:#C08AF2;
+    --relaterende:#6ECAB5;
+    --dark-button: #1F2B45;
+    --link-colour:#21A3B9;
 }
 @media (max-width: 600px) {
 body{
     background-color: var(--fakeWhite);
     margin: 0;
+    font-family: Lato;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
+    /*HEADER*/
 .top-assets{
     display: flex;
     flex-direction: column;
+    align-items: center;
 }
 .top-bar{
     height: 5vh;
@@ -21,4 +34,229 @@ body{
     width: 11vh;
     margin: 1vh;
 }
+.top-text{
+    display: flex;
+    align-content: center;
+    /* justify-content: space-evenly; */
+    flex-direction: row;
+    align-items: center;
+}
+
+    /*POINT, HILSEN OG NOTIFIKATIONER*/
+.points{
+    background-color: white;
+    width: 12.5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1vh;
+    border-radius: 100%;
+    margin: 2vh;
+}
+.points img{
+    height:4vh;
+    margin-left: 2vh;
+    margin-right: 2vh;
+}
+.point-counter{
+    margin: 2px;
+    font-weight: bold;
+    margin-bottom: 0;
+    height: 1.5vh;
+}
+.notif{
+    background-color: white;
+    width: 12.5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1vh;
+    border-radius: 100%;
+    margin: 2vh;
+}
+.notif img{
+    height:3vh;
+    margin: 1.2vh;
+}
+.morning-text{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.morning-overblik{
+    margin-top: 0.5vh;
+    color: var(--grey-textnIcons);
+    font-size: 3vw;
+}
+.mornign{
+    margin: 0;
+    font-size: 7vw;
+}
+
+    /*TALENTBOX*/
+.talentbox{
+    background-color: white;
+    height: fit-content;
+    padding: 3vh;
+    margin: 3vh;
+    margin-top: auto;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.profilepicfront{
+    height: 7vh;
+    border: black solid 0.3vh;
+    border-radius: 100%;
+}
+
+.talent-text-top{
+    display: flex;
+    align-items: center;
+    gap: 2vh;
+}
+.talent-text h1{
+    font-size: 5vw;
+    margin: 0;
+}
+.talent-text p{
+    font-size: 3vw;
+    color: var(--grey-textnIcons);
+    margin: 0;
+    margin-top: 0.5vh;
+}
+
+.talenter{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1vh;
+    margin-top: 2vh;
+}
+.talenter p{
+    font-size: 3.2vw;
+    margin: 0;
+}
+.talenttitle{
+    display: flex;
+}
+.talenttitle p{
+    margin-bottom: 0;
+}
+
+#tænkende-nummer{
+    margin-left: 1vw;
+    color: var(--grey-textnIcons);
+}
+.tænkende-bar{
+    background: var(--tænkende);
+    height: 2vh;
+    width: 5vh;
+    margin: 1vh;
+    margin-left: 0;
+    border-radius: 5px;
+}
+
+#påvirkende-nummer{
+    margin-left: 1vw;
+    color: var(--grey-textnIcons);
+}
+.påvirkende-bar{
+        background: var(--påvirkende);
+        height: 2vh;
+        width: 5vh;
+        margin: 1vh;
+        margin-left: 0;
+        border-radius: 5px;
+    }
+
+#fremaddrivende-nummer{
+    margin-left: 1vw;
+    color: var(--grey-textnIcons);
+}
+.fremaddrivende-bar{
+        background: var(--fremaddrivende);
+        height: 2vh;
+        width: 3vh;
+        margin: 1vh;
+        margin-left: 0;
+        border-radius: 5px;
+    }
+
+#relaterende-nummer{
+    margin-left: 1vw;
+    color: var(--grey-textnIcons);
+}
+.relaterende-bar{
+        background: var(--relaterende);
+        height: 2vh;
+        width: 1vh;
+        margin: 1vh;
+        margin-left: 0;
+        border-radius: 5px;
+    }
+
+
+.se-talent{
+    border-radius: 12vh;
+    height: 4.5vh;
+    margin-top: 2vh;
+    border: var(--dark-button);
+    background-color: var(--dark-button);
+    color: white;
+}
+
+    /*MÅL*/
+.målbox{
+    background-color: white;
+    height: fit-content;
+    padding: 3vh;
+    margin: 3vh;
+    margin-top: auto;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.måltext{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2vh;
+    justify-content: space-between;
+}
+
+.måltext h1{
+    font-size: 5vw;
+    margin: 0;
+}
+.måltext-left p{
+    font-size: 3vw;
+    color: var(--grey-textnIcons);
+    margin: 0;
+}
+
+.måltext-right{
+    color: var(--link-colour);
+    font-size: 3vw;
+}
+
+.måltilteam{
+    background-color: var(--fakeWhite);
+    padding: 1vh;
+    border-radius: 1vh;
+    width: 34vh;
+}
+.målbokstext{
+    text-align: center;
+    font-size: 3vw;
+    color: var(--grey-textnIcons);
+}
+
+    /*CHECK IND*/
+
+
+
 }
