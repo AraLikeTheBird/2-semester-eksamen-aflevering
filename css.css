@@ -1,91 +1,24 @@
 :root{
-    --fakeWhite:#f4f7fb
+    --fakeWhite:#f4f7fb;
+    --header: #1B5067;
 }
-
-@media (max-width: 400px){
-body {
-    background-color:var(--fakeWhite);
-    background-image: url("assets/main-page.png");
-    background-attachment: scroll;
-    background-size: cover;
-    height: fit-content;
-    padding: 0;
+@media (max-width: 600px) {
+body{
+    background-color: var(--fakeWhite);
     margin: 0;
-
 }
 
-.added-content{
-    display: flex;
-    padding: 3vh;
-}
-
-.chekinbox{
-    width: stretch;
-    height: fit-content;
-    padding: 0vh 3vh;
-    background-color: white;
-}
-
-.checkin-text{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.streak-indicator{
+.top-assets{
     display: flex;
     flex-direction: column;
-    align-items: center;
-    margin-right: 5vh;
 }
-
-.streak-indicator p{
-    margin: 0;
-}
-
-.streak-indicator img{
+.top-bar{
     height: 5vh;
+    background-color: #1B5067;
+    width: 100%;
 }
-
-.swipe-container{
-    margin-bottom: 2vh
-}
-
-
-
-
-/*CHECK IND SWIPE*/
-
-.swipe-container {
-    width: 320px;
-    height: 60px;
-    background: #e8e8e8;
-    border-radius: 50px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    font-family: Arial;
-}
-
-.swipe-text {
-    color: #555;
-    font-weight: bold;
-    pointer-events: none;
-}
-
-.swipe-button {
-    position: absolute;
-    left: 5px;
-    width: 50px;
-    height: 50px;
-    border: none;
-    border-radius: 50%;
-    background: #176b50;
-    color: white;
-    font-size: 25px;
-    cursor: grab;
-    touch-action: none;
+.headerlogo{
+    width: 11vh;
+    margin: 1vh;
 }
 }

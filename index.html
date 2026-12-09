@@ -7,31 +7,96 @@
     <link rel="stylesheet" href="css.css">
 </head>
 <body>
-<section class="added-content">
-    <div class="chekinbox">
-        <div class="checkin-text">
-            <h1>Check in</h1>
-            <div class="streak-indicator">
-                <img src="assets/streakflame.svg" alt="">
-                <p>4</p>
-            </div>
-            <a href="custometics.html">Se dine cosmetics > </a>
+<header>
+    <div class="top-assets">
+        <div class="top-bar"></div>
+        <img src="assets/long-logo.svg" alt="" class="headerlogo">
+    </div>
+    <div class="top-text">
+        <div class="points">
+            <img src="assets/point-icon.svg" alt="">
+            <p class="point-counter"></p>
         </div>
-        <div class="swiper">
+        <h1 class="mornign">Godmorgen!</h1>
+        <p class="morning-overblik">Få et overblik over dine talenter og næste skridt</p>
+    </div>
+</header>
+
+<section class="talentbox">
+    <img class=profilepicfront" src="assets/point-icon.svg" alt="">
+    <div class="talent-text">
+        <h1>Nysgerrog og fremmadskuende</h1>
+        <p>Du trives med at udforske og skabe fremtidige muligheder</p>
+    </div>
+    <div class="talenter">
+        <div class="tænkende">
+            <div class="tænkende-text">
+                <p>tænkende</p>
+                <p id="tænkende-nummer"></p>
+            </div>
+            <div class="tænkende-bar"></div>
+        </div>
+        <div class="påvirkende">
+            <div class="påvirkende-text">
+                <p>påvirkende</p>
+                <p id="påvirkende-nummer"></p>
+            </div>
+            <div class="påvirkende-bar"></div>
+        </div>
+        <div class="fremaddrivende">
+            <div class="Fremaddrivende-text">
+                <p>Fremaddrivende</p>
+                <p id="Fremaddrivende-nummer"></p>
+            </div>
+            <div class="Fremaddrivende-bar"></div>
+        </div>
+        <div class="relaterende">
+            <div class="relaterende-text">
+                <p>relaterende</p>
+                <p id="relaterende-nummer"></p>
+            </div>
+            <div class="relaterende-bar"></div>
+        </div>
+    </div>
+    <button class="se-talent">Se min talent profil</button>
+</section>
+
+<section class="målbox">
+   <div class="måltext">
+       <div class="måltext-left">
+           <p class="mål-flavour-text">Aktive</p>
+           <h1 class="mål-title">Mål</h1>
+       </div>
+       <a class="måltext-right" href="tasks.html">Se dine mål ></a>
+   </div>
+    <div class="måltilteam">
+        <p class="målbokstext">Ingen mål tilføjet</p>
+    </div>
+</section>
+
+<section class="checkinbox">
+    <div class="checkin-toptext">
+        <h1 class="checkin-title">Check in</h1>
+        <div class="streak-indicator">
+            <img src="assets/streakflame.svg">
+            <p class="streak-counter"></p>
+        </div>
+        <a href="custometics.html" class="cosmetic-link">Se dine cosmetics</a>
+    </div>
+    <div class="swiper">
         <div class="swipe-container" id="swipe">
-            <div class="swipe-text">Check ind</div>
+            <div class="swipe-text">Swipe to pay</div>
 
             <button class="swipe-button" id="handle">
-                <img src="assets/point-icon.svg" alt="">
+                →
             </button>
         </div>
 
         <div id="status"></div>
     </div>
+
+
 </section>
-
-
-
 
 </body>
 </html>
