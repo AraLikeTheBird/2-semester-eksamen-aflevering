@@ -256,7 +256,149 @@ body{
 }
 
     /*CHECK IND*/
+.checkinbox{
+    background-color: white;
+    height: fit-content;
+    padding: 3vh;
+    margin: 3vh;
+    margin-top: auto;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    width: 36vh;
+
+}
+
+.checkin-title{
+    font-size: 5vw;
+    margin: 0;
+}
 
 
+
+.streak-indicator{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 16vw;
+
+}
+
+.streak-indicator img{
+    height: 7vw;
+}
+
+.streak-counter{
+    margin-top: 0;
+    font-size: 3vw;
+}
+
+.checkin-toptext{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.cosmetic-link{
+    color: var(--link-colour);
+    font-size: 3vw;
+    text-decoration: none;
+}
+
+    /*CHECK IN SWIPE*/
+.swipe-container {
+    width: 36vh;
+    height: 7vh;
+    background: var(--dark-button);
+    border-radius: 50px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.swipe-text {
+    color: white;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.swipe-button {
+    display: flex;
+    position: absolute;
+    padding: 0;
+    left: -1px;
+    width: 7vh;
+    height: 7vh;
+    border-radius: 50%;
+    background: var(--fakeWhite);
+    cursor: grab;
+    touch-action: none;
+    border: black solid 0.3vh;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.swipe-button img{
+    height: 4vh;
+    margin: 0;
+}
+
+.weeklies{
+    background-color: white;
+    height: fit-content;
+    padding: 3vh;
+    margin: 3vh;
+    margin-top: auto;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    width: 36vh;
+}
+
+.op-text h1{
+    font-size: 5vw;
+    margin: 0;
+}
+
+.op-text a{
+    color: var(--link-colour);
+    font-size: 3vw;
+    text-decoration: none;
+}
+
+.op-text{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+}
+
+
+#op-bar-1{
+    margin-top: 2vh;
+    background-color: var(--dark-button);
+    width: 36vh;
+    height: 1.4vh;
+    border-radius: 10px;
+}
+
+    #op-bar-2{
+        margin-top: 2vh;
+        background-color: var(--dark-button);
+        width: 36vh;
+        height: 1.4vh;
+        border-radius: 10px;
+    }
+
+    #op-bar-3{
+        margin-top: 2vh;
+        background-color: var(--link-colour);
+        width: 36vh;
+        height: 1.4vh;
+        border-radius: 10px;
+    }
 
 }
