@@ -346,6 +346,8 @@ body{
     margin: 0;
 }
 
+
+    /*UGENTLIGE OPGAVER*/
 .weeklies{
     background-color: white;
     height: fit-content;
@@ -385,20 +387,20 @@ body{
     border-radius: 10px;
 }
 
-    #op-bar-2{
-        margin-top: 2vh;
-        background-color: var(--dark-button);
-        width: 36vh;
-        height: 1.4vh;
-        border-radius: 10px;
-    }
+#op-bar-2{
+    margin-top: 2vh;
+    background-color: var(--dark-button);
+    width: 36vh;
+    height: 1.4vh;
+    border-radius: 10px;
+}
 
-    #op-bar-3{
-        margin-top: 2vh;
-        background-color: var(--link-colour);
-        width: 36vh;
-        height: 1.4vh;
-        border-radius: 10px;
-    }
+#op-bar-3{
+    margin-top: 2vh;
+    background-color: var(--link-colour);
+    width: 36vh;
+    height: 1.4vh;
+    border-radius: 10px;
+}
 
 }
