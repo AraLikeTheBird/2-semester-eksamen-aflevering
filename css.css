@@ -1,0 +1,66 @@
+:root{
+    --fakeWhite:#f4f7fb
+}
+
+@media (max-width: 400px){
+body {
+    background-color:var(--fakeWhite);
+    background-image: url("assets/main-page.png");
+    background-attachment: scroll;
+    background-size: cover;
+    height: fit-content;
+
+
+}
+
+.added-content{
+    display: flex;
+    margin: 2vh;
+}
+
+.chekinbox{
+    width: 52vh;
+    height: fit-content;
+    padding: 2vh 3vh;
+    background-color: white;
+}
+
+
+
+
+
+/*CHECK IND SWIPE*/
+
+.swipe-container {
+    width: 320px;
+    height: 60px;
+    background: #e8e8e8;
+    border-radius: 50px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: Arial;
+}
+
+.swipe-text {
+    color: #555;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.swipe-button {
+    position: absolute;
+    left: 5px;
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: #176b50;
+    color: white;
+    font-size: 25px;
+    cursor: grab;
+    touch-action: none;
+}
+}
