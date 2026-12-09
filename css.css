@@ -9,22 +9,47 @@ body {
     background-attachment: scroll;
     background-size: cover;
     height: fit-content;
-
+    padding: 0;
+    margin: 0;
 
 }
 
 .added-content{
     display: flex;
-    margin: 2vh;
+    padding: 3vh;
 }
 
 .chekinbox{
-    width: 52vh;
+    width: stretch;
     height: fit-content;
-    padding: 2vh 3vh;
+    padding: 0vh 3vh;
     background-color: white;
 }
 
+.checkin-text{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.streak-indicator{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 5vh;
+}
+
+.streak-indicator p{
+    margin: 0;
+}
+
+.streak-indicator img{
+    height: 5vh;
+}
+
+.swipe-container{
+    margin-bottom: 2vh
+}
 
 
 
