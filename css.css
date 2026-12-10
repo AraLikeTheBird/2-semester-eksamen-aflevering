@@ -85,6 +85,11 @@ footer a{
     align-items: center;
 }
 
+/*=================*/
+
+
+/*INDEX*/
+
     /*POINT, HILSEN OG NOTIFIKATIONER*/
 .points{
     background-color: white;
@@ -450,14 +455,87 @@ footer a{
 
 /*=================*/
 
+/*UGENTLIGE OPGAVER*/
+
+ main{
+     margin: 0 2vh;
+     display: flex;
+     flex-direction: column;
+ }
+
 .opgave-title{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    margin-left: 5vh;
-    margin-top: 2vh;
+    margin: 2vh 5vh 0 5vh;
 }
 
+.generate, .own{
+    background-color: white;
+    padding: 3vh;
+    margin-bottom: 2vh;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 1;
+    width: 15vh;
+    height: 11vh;
+}
+
+.mål-knapper{
+    display: flex;
+    align-items: center;
+    gap: 2vh;
+}
+
+.målknap p {
+    font-size: 3vw;
+    margin: 1.5vh 0 0 0;
+    padding: 0;
+}
+
+.målknap button{
+    border-radius: 12vh;
+    height: 4.5vh;
+    border: var(--dark-button);
+    background-color: var(--dark-button);
+    color: white;
+}
+
+.mål button{
+    border-radius: 12vh;
+    height: 7.5vh;
+    border: var(--dark-button);
+    background-color: var(--dark-button);
+    color: white;
+    font-size: 7vw;
+}
+
+.mål{
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+    background-color: white;
+    padding: 3vh;
+
+}
+
+.måltilbage{
+    height: 7vh;
+    width: 7vh;
+    border-radius: 100%;
+    border: var(--dark-button);
+    background-color: var(--dark-button);
+    color: white;
+    align-self: center;
+    margin: 4vh;
+    font-size: 8vw;
+}
+
+.målback{
+    display: inline-block;
+    transform: translateY(-2px);
+}
 
 
 }
