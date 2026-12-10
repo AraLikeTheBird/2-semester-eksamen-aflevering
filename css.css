@@ -85,8 +85,8 @@ footer a{
     align-items: center;
 }
 
-/*=================*/
 
+/*=================*/
 
 /*INDEX*/
 
@@ -452,12 +452,10 @@ footer a{
 }
 
 
-
 /*=================*/
 
 /*UGENTLIGE OPGAVER*/
-
- main{
+ .tasks{
      margin: 0 2vh;
      display: flex;
      flex-direction: column;
@@ -536,6 +534,42 @@ footer a{
     display: inline-block;
     transform: translateY(-2px);
 }
+
+
+/*=================*/
+
+/*COSMETICS CATEGORIES*/
+.pb-cos{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 2vh;
+}
+
+.pb-cos img{
+    height: 24vh;
+    border: black solid 0.5vh;
+    border-radius: 100%;
+}
+
+.cos-options{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8vh;
+}
+.categories button{
+    border-radius: 12vh;
+    height: 7.5vh;
+    border: var(--dark-button);
+    background-color: var(--dark-button);
+    color: white;
+    width: 41vh;
+    font-size: 6vw;
+}
+
+
+/*=================*/
 
 
 }
