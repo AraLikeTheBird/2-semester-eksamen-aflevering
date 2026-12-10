@@ -17,14 +17,16 @@ body{
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding-bottom: 14vh;
 }
 
+
+
+    /*UNIVERSALS*/
 header {
-    width: 100%;
-    display: block;
-}
-
-    /*HEADER*/
+                  width: 100%;
+                  display: block;
+              }
 .top-assets{
     display: flex;
     flex-direction: column;
@@ -45,6 +47,41 @@ header {
     align-content: center;
     /* justify-content: space-evenly; */
     flex-direction: row;
+    align-items: center;
+}
+
+footer{
+    bottom: 0;
+    position: fixed;
+    display: flex;
+    align-items: center;
+    gap: 4vw;
+    justify-content: space-evenly;
+    background-color: white;
+    width: 100%;
+    padding: 2vh 1vh 4vh;
+    filter: drop-shadow(1vh 2vh 3vh var(--dark-button));
+}
+a{
+    text-decoration: none;
+}
+
+a img{
+    width: 3vh;
+    height: 3vh;
+}
+
+footer a{
+    color: var(--grey-textnIcons);
+}
+
+.footer-icon p{
+    font-size: 3vw;
+}
+
+.footer-icon{
+    display: flex;
+    flex-direction: column;
     align-items: center;
 }
 
