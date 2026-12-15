@@ -407,6 +407,19 @@ footer a{
     margin: 0;
 }
 
+.swipe-button.rolling img{
+    animation: roll 2s linear infinite;
+}
+
+    @keyframes roll {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
 
     /*UGENTLIGE OPGAVER*/
 .weeklies{
@@ -999,6 +1012,42 @@ font-size: 7vw;
 #swipe1modal{
     background: linear-gradient(270deg, #ffa73c 0% 50%, #87114e 50%);;
 }
+
+
+/*pointcointer up */
+
+    .point-counter {
+        display: inline-block;
+        transition: transform 0.15s ease;
+    }
+
+    .point-counter.rolling {
+        animation: pointRoll 0.15s ease infinite alternate;
+    }
+
+    @keyframes pointRoll {
+        from {
+            transform: translateY(0px) scale(0.95);
+        }
+
+        to {
+            transform: translateY(1px) scale(0.9);
+        }
+    }
+
+    .swipe-container.checked-in {
+        background-color: var(--basepoint-icon);
+    }
+
+    .swipe-container.checked-in .swipe-text {
+        color: white;
+    }
+
+    .swipe-button.checked-in #buttonicon {
+        filter: hue-rotate(230.3deg) saturate(31.9%) brightness(57.7%);
+        border: none;
+    }
+
 }
 
 
