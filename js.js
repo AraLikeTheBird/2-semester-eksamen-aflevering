@@ -1,8 +1,6 @@
 
-// ==========================================
-// 1. GET HTML ELEMENTS
-// ==========================================
 
+//GET HTML ELEMENTS
 const handle = document.getElementById("handle");
 const swipeIcon = document.getElementById("buttonicon")
 const container = document.getElementById("swipe");
@@ -10,62 +8,46 @@ const container = document.getElementById("swipe");
 const swipeText = container.querySelector(".swipe-text");
 const streakCounter = document.querySelector(".streak-counter");
 const pointCounter = document.querySelector(".point-counter");
+const pointsOverlay = document.getElementById("pointsOverlay");
 
 
-// ==========================================
-// 2. LOAD SAVED DATA
-// ==========================================
-
-// Load the saved streak.
-// If there is no saved streak, use the number from the HTML.
-
+//LOAD SAVED DATA
+    // Load the saved streak.
+    // If there is no saved streak, use the number from the HTML.
 let streak;
-
 if (localStorage.getItem("streak") !== null) {
     streak = Number(localStorage.getItem("streak"));
 } else {
     streak = Number(streakCounter.textContent);
 }
 
-
-// Load the saved points.
-
+    //Load the saved points.
 let points;
-
 if (localStorage.getItem("points") !== null) {
     points = Number(localStorage.getItem("points"));
 } else {
     points = Number(pointCounter.textContent);
 }
 
-
-// Load the last check-in date.
-
+    //Load the last check-in date.
 let lastCheckin = localStorage.getItem("lastCheckin");
 
-
-// Show the saved numbers on the website.
-
+    //Show the saved numbers on the website.
 streakCounter.textContent = streak;
 pointCounter.textContent = points;
 
 
-// ==========================================
-// 3. VARIABLES FOR SWIPING
-// ==========================================
 
+//VARIABLES FOR SWIPING
 let dragging = false;
 let startX = 0;
 let currentX = 0;
 let checkingIn = false;
 
 
-// ==========================================
-// 4. DATE FUNCTIONS
-// ==========================================
+//DATE FUNCTIONS
 
-// Get today's date.
-
+    //Get today's date.
 function getToday() {
 
     const date = new Date();
@@ -78,8 +60,7 @@ function getToday() {
 }
 
 
-// Get yesterday's date.
-
+    //Get yesterday's date.
 function getYesterday() {
 
     const date = new Date();
@@ -168,6 +149,7 @@ handle.addEventListener("pointerdown", (e) => {
 // ==========================================
 
 handle.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
 
     const maxRotation = 360;
     const maxDistance = container.clientWidth - handle.offsetWidth - 10;
@@ -175,8 +157,6 @@ handle.addEventListener("pointermove", (e) => {
     const rotation = (currentX / maxDistance) * maxRotation;
 
     handle.style.transform = `rotate(${rotation}deg)`;
-
-    if (!dragging) return;
 
     // Calculate how far the button can move.
     const max = container.clientWidth - handle.offsetWidth - 10;
@@ -235,6 +215,19 @@ handle.addEventListener("pointercancel", () => {
 });
 
 
+// POINTS AMOUNT POP UP
+
+function showPointsReward(reward) {
+    // Show how many points the user earned
+    pointsOverlay.textContent = "+" + reward;
+
+    // Restart the animation
+    pointsOverlay.classList.remove("show");
+    void pointsOverlay.offsetWidth;
+    pointsOverlay.classList.add("show");
+}
+
+
 // ==========================================
 // 9. COMPLETE CHECK-IN
 // ==========================================
@@ -281,6 +274,8 @@ function completeCheckin() {
     const oldPoints = points;
 
     const newPoints = points + reward;
+
+    showPointsReward(reward);
 
     // Animate the points counter.
 
@@ -513,5 +508,6 @@ function resetPoints() {
     localStorage.setItem("points", points);
     pointCounter.textContent = points;
 }
+
 
 
