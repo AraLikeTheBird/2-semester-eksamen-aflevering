@@ -14,7 +14,7 @@
     </div>
     <button class="toptilbage" onclick="window.location.href='custometics.html'"><span class="topback">⬅︎</span></button>
     <div class="pb-toptext">
-        <img src="assets/point-icon.svg" class="profilepicture">
+        <img src="assets/little-guy-pfp.png " class="profilepicture">
     </div>
     <div class="border-toptext">
         <h1>Profilbillede</h1>
@@ -25,48 +25,56 @@
 <main class="border">
     <div class="pbbox">
         <div class="pb-image-wrapper">
-            <img src="assets/cameleon.png" alt="" class="pb-showoff" id="pb1">
-            <button class="lock-button-pb" onclick="toggleLock(this)">
+            <img src="assets/little-guy-pfp.png" alt="" class="pb-showoff" id="pbog" data-cost="0">
+            <button class="lock-button-pb" >
                 <img src="assets/locked.svg" alt="" class="lockpb">
             </button>
         </div>
     </div>
     <div class="pbbox">
         <div class="pb-image-wrapper">
-            <img src="assets/pinguin.png" alt="" class="pb-showoff" id="pb2">
-            <button class="lock-button-pb" onclick="toggleLock(this)">
+            <img src="assets/cameleon.png" alt="" class="pb-showoff" id="pb1" data-cost="10">
+            <button class="lock-button-pb">
                 <img src="assets/locked.svg" alt="" class="lockpb">
             </button>
         </div>
     </div>
     <div class="pbbox">
         <div class="pb-image-wrapper">
-            <img src="assets/mus_og_and.png" alt="" class="pb-showoff" id="pb3">
-            <button class="lock-button-pb" onclick="toggleLock(this)">
+            <img src="assets/pinguin.png" alt="" class="pb-showoff" id="pb2" data-cost="5">
+            <button class="lock-button-pb" >
                 <img src="assets/locked.svg" alt="" class="lockpb">
             </button>
         </div>
     </div>
     <div class="pbbox">
         <div class="pb-image-wrapper">
-            <img src="assets/dino_pb.png" alt="" class="pb-showoff" id="pb4">
-            <button class="lock-button-pb" onclick="toggleLock(this)">
+            <img src="assets/mus_og_and.png" alt="" class="pb-showoff" id="pb3" data-cost="3">
+            <button class="lock-button-pb">
                 <img src="assets/locked.svg" alt="" class="lockpb">
             </button>
         </div>
     </div>
     <div class="pbbox">
         <div class="pb-image-wrapper">
-            <img src="assets/dog_pb.png" alt="" class="pb-showoff" id="pb5">
-            <button class="lock-button-pb" onclick="toggleLock(this)">
+            <img src="assets/dino_pb.png" alt="" class="pb-showoff" id="pb4" data-cost="5">
+            <button class="lock-button-pb" >
                 <img src="assets/locked.svg" alt="" class="lockpb">
             </button>
         </div>
     </div>
     <div class="pbbox">
         <div class="pb-image-wrapper">
-            <img src="assets/point-icon.svg" alt="" class="pb-showoff" id="pb6">
-            <button class="lock-button-pb" onclick="toggleLock(this)">
+            <img src="assets/dog_pb.png" alt="" class="pb-showoff" id="pb5" data-cost="4">
+            <button class="lock-button-pb" >
+                <img src="assets/locked.svg" alt="" class="lockpb">
+            </button>
+        </div>
+    </div>
+    <div class="pbbox">
+        <div class="pb-image-wrapper">
+            <img src="assets/point-icon.svg" alt="" class="pb-showoff" id="pb6" data-cost="1">
+            <button class="lock-button-pb" >
                 <img src="assets/locked.svg" alt="" class="lockpb">
             </button>
         </div>
@@ -109,8 +117,11 @@
             <h1 class="modal-title">Lås op?</h1>
             <p class="modal-subtitle pfp">Brug <span class="cost">10</span>  <img class="cost" src="assets/point-icon.svg"> for at låse op for</p>
             </div>
-        <img src="assets/pinguin.png" alt="" class="pb-showoff">
-        <button id="unlockpfp" class="modal-items"> Lås op <img src="assets/unlocked.svg" alt=""> </button>
+        <img src="" alt="" class="pb-showoff" id="pfp-modal-preview">
+        <button id="unlockpfp" class="modal-items">
+            Lås op
+            <img src="assets/unlocked.svg" alt="">
+        </button>
     </div>
 </div>
 <div id="pfp-broke" class="modal">
@@ -122,5 +133,8 @@
         </div>
     </div>
 </div>
+
+<script src="js.js"></script>
+<script src="koebssystem.js"></script>
 </body>
 </html>

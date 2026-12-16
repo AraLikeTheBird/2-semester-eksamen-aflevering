@@ -1,5 +1,9 @@
 
 
+//-----------------SWIPE, POINTS, AND STREAKS-----------------//
+
+
+
 //GET HTML ELEMENTS
 const handle = document.getElementById("handle");
 const swipeIcon = document.getElementById("buttonicon")
@@ -76,18 +80,14 @@ function getYesterday() {
 }
 
 
-// ==========================================
-// 5. CHECK-IN STATUS
-// ==========================================
 
-// Check if the user has already checked in today.
-
+//CHECK-IN STATUS
+    // Check if the user has already checked in today.
 function hasCheckedInToday() {
     return lastCheckin === getToday();
 }
 
-
-// Decide how the swipe button should look when the page loads.
+    // Decide how the swipe button should look when the page loads.
 function updateSwipeStatus() {
 
         if (hasCheckedInToday()) {
@@ -120,15 +120,12 @@ function updateSwipeStatus() {
 }
 
 
-// Run this when the page loads.
-
+    // Run this when the page loads.
 updateSwipeStatus();
 
 
-// ==========================================
-// 6. START SWIPING
-// ==========================================
 
+//START SWIPING
 handle.addEventListener("pointerdown", (e) => {
 
     // Don't allow another check-in today.
@@ -144,10 +141,8 @@ handle.addEventListener("pointerdown", (e) => {
 });
 
 
-// ==========================================
-// 7. MOVE THE SWIPE BUTTON
-// ==========================================
 
+//MOVE THE SWIPE BUTTON
 handle.addEventListener("pointermove", (e) => {
     if (!dragging) return;
 
@@ -173,10 +168,8 @@ handle.addEventListener("pointermove", (e) => {
 });
 
 
-// ==========================================
-// 8. FINISH SWIPING
-// ==========================================
 
+//FINISH SWIPING
 function finishSwipe() {
 
     if (!dragging) return;
@@ -197,14 +190,10 @@ function finishSwipe() {
     }
 }
 
-
-// Run finishSwipe when the finger is released.
-
+    // Run finishSwipe when the finger is released.
 handle.addEventListener("pointerup", finishSwipe);
 
-
-// If the browser interrupts the swipe, reset it.
-
+    // If the browser interrupts the swipe, reset it.
 handle.addEventListener("pointercancel", () => {
 
     if (!dragging) return;
@@ -215,8 +204,7 @@ handle.addEventListener("pointercancel", () => {
 });
 
 
-// POINTS AMOUNT POP UP
-
+//POINTS AMOUNT POP UP
 function showPointsReward(reward) {
     // Show how many points the user earned
     pointsOverlay.textContent = "+" + reward;
@@ -228,10 +216,7 @@ function showPointsReward(reward) {
 }
 
 
-// ==========================================
-// 9. COMPLETE CHECK-IN
-// ==========================================
-
+//COMPLETE CHECK-IN
 function completeCheckin() {
 
     // Make sure the user hasn't already checked in.
@@ -245,12 +230,9 @@ function completeCheckin() {
     handle.classList.add("checked-in");
 
 
-    // ------------------------------------------
+
     // UPDATE STREAK
-    // ------------------------------------------
-
-    // Did the user check in yesterday?
-
+        // Did the user check in yesterday?
     if (lastCheckin === getYesterday()) {
 
         streak = streak + 1;
@@ -263,12 +245,9 @@ function completeCheckin() {
     streakCounter.textContent = streak;
 
 
-    // ------------------------------------------
+
     // GIVE RANDOM POINTS
-    // ------------------------------------------
-
-    // Generate a random reward between 1 and 6.
-
+        // Generate a random reward between 1 and 6.
     const reward = Math.floor(Math.random() * 6) + 1;
 
     const oldPoints = points;
@@ -277,27 +256,23 @@ function completeCheckin() {
 
     showPointsReward(reward);
 
-    // Animate the points counter.
-
+        // Animate the points counter.
     animatePoints(oldPoints, newPoints);
 
     points = newPoints;
 
 
-    // ------------------------------------------
-    // SAVE DATA
-    // ------------------------------------------
 
+    // SAVE DATA
+        //UPDATE DATE FOR WHEN LAST CHECKIN HAPPENED
     lastCheckin = today;
 
+        //SAVE DATA IN LOCAL STORAGE
     localStorage.setItem("streak", streak);
     localStorage.setItem("points", points);
     localStorage.setItem("lastCheckin", today);
 
-
-    // ------------------------------------------
     // SHOW COMPLETED CHECK-IN
-    // ------------------------------------------
 
     swipeText.textContent = "Du er tjekket ind";
 
@@ -311,10 +286,7 @@ function completeCheckin() {
 }
 
 
-// ==========================================
-// 10. MOVE BUTTON TO THE RIGHT
-// ==========================================
-
+//MOVE BUTTON TO THE RIGHT
 function moveButtonToEnd() {
 
     const max = container.clientWidth - handle.offsetWidth - 10;
@@ -334,10 +306,7 @@ function moveButtonToEnd() {
 }
 
 
-// ==========================================
-// 11. ANIMATE POINTS
-// ==========================================
-
+//ANIMATE POINTS
 function animatePoints(oldPoints, newPoints) {
 
     pointCounter.classList.remove("rolling");
@@ -375,10 +344,7 @@ function animatePoints(oldPoints, newPoints) {
 }
 
 
-// ==========================================
-// 12. RESET SWIPE
-// ==========================================
-
+//RESET SWIPE
 function resetSwipe() {
 
     // Remove completed styling
@@ -401,24 +367,18 @@ function resetSwipe() {
 
 
 
-// ==================================================
-// 13. DEVELOPER COMMANDS
-// ==================================================
-
+//DEVELOPER COMMANDS
 /* These functions are ONLY meant for testing.
-
  You can run them in the browser's developer console.
-They let you test the check-in system without
+ They let you test the check-in system without
  having to wait until the next calendar day.*/
 
+//--------------------------------------
 
-// --------------------------------------------------
 // DEV COMMAND 1: resetCheckin()
-// --------------------------------------------------
-
 /* Removes today's check-in date.
-This unlocks the swipe button so you can test again.
-It does NOT remove your points or streak.*/
+   This unlocks the swipe button so you can test again.
+   It does NOT remove your points or streak.*/
 
 function resetCheckin() {
 
@@ -453,18 +413,12 @@ function resetCheckin() {
 }
 
 
-// --------------------------------------------------
 // DEV COMMAND 2: testStreak()
-// --------------------------------------------------
-
-// Simulates that the user checked in yesterday.
-//
-// This is useful because your normal streak logic
-// will then recognise yesterday's date and increase
-// the streak by 1 when you swipe.
-//
-// It does NOT manually increase the streak.
-
+/* Simulates that the user checked in yesterday.
+   This is useful because your normal streak logic
+   will then recognise yesterday's date and increase
+   the streak by 1 when you swipe.
+   It does NOT manually increase the streak.*/
 function testStreak() {
 
     // Pretend the last check-in happened yesterday.
@@ -493,6 +447,7 @@ function testStreak() {
     console.log("DEV: Swipe now to increase your streak by 1.");
 }
 
+
 // DEV COMMAND: Reset streak to 0
 function resetStreak() {
     streak = 0;
@@ -501,6 +456,7 @@ function resetStreak() {
 
     streakCounter.textContent = streak;
 }
+
 
 // DEV COMMAND: Reset points to 0
 function resetPoints() {
