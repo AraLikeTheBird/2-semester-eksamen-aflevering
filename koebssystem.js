@@ -6,9 +6,9 @@
 // Profile picture index
 const pfpSources = {
     pbog: { image: "assets/little-guy-pfp.png", cost: 0 },
-    pb1:  { image: "assets/cameleon.png", cost: 1 },
-    pb2:  { image: "assets/pinguin.png", cost: 20 },
-    pb3:  { image: "assets/mus_og_and.png", cost: 10 },
+    pb1:  { image: "assets/cameleon.png", cost: 0},
+    pb2:  { image: "assets/pinguin.png", cost: 3 },
+    pb3:  { image: "assets/mus_og_and.png", cost: 2 },
     pb4:  { image: "assets/dino_pb.png", cost: 5 },
     pb5:  { image: "assets/dog_pb.png", cost: 6 },
     pb6:  { image: "assets/point-icon.svg", cost: 1 }
