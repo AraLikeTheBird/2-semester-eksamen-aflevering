@@ -691,6 +691,7 @@ font-size: 7vw;
 
 .pb-toptext img{
     height: 30vh;
+    border-radius: 100%;
 }
 
 .pb-valg{
@@ -749,8 +750,8 @@ font-size: 7vw;
     padding: 0;
 }
 .lockpb {
-    height: 5vh;
-    width: 5vh;
+    height: 7vh;
+    width: 7vh;
 }
 
 
@@ -967,6 +968,9 @@ font-size: 7vw;
 .cost{
     height: 3vh;
 }
+.cost-icon{
+        height: 3vh;
+    }
 
 .modal-subtitle.pfp{
     width: 34vh;

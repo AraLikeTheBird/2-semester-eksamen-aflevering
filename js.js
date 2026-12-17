@@ -33,6 +33,17 @@ if (localStorage.getItem("points") !== null) {
     points = Number(pointCounter.textContent);
 }
 
+// Make the points balance accessible to other scripts
+window.setPointsBalance = function(newPoints) {
+    points = Number(newPoints);
+
+    localStorage.setItem("points", points);
+
+    document.querySelectorAll(".point-counter").forEach(counter => {
+        counter.textContent = points;
+    });
+};
+
     //Load the last check-in date.
 let lastCheckin = localStorage.getItem("lastCheckin");
 
@@ -463,6 +474,16 @@ function resetPoints() {
     points = 0;
     localStorage.setItem("points", points);
     pointCounter.textContent = points;
+}
+
+//MASS RESET: Reset all
+function massreset(){
+    devReset();
+    resetCheckin();
+    resetStreak();
+    localStorage.removeItem("activePfp");
+    location.reload();
+
 }
 
 
