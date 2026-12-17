@@ -1,9 +1,9 @@
 
-// ==========================================
-// PROFILE PICTURE PURCHASE SYSTEM
-// ==========================================
+//-----------------PROFILE PICTURE PURCHASE SYSTEM-----------------//
 
-// All profile pictures and their prices
+
+
+// Profile picture index
 const pfpSources = {
     pbog: { image: "assets/little-guy-pfp.png", cost: 0 },
     pb1:  { image: "assets/cameleon.png", cost: 1 },
@@ -15,11 +15,11 @@ const pfpSources = {
 };
 
 
-// ==========================================
-// LOAD SAVED DATA
-// ==========================================
 
-// Load unlocked pictures
+// LOAD SAVED DATA
+/* Loads all relevant data from local storage so it can be used in this JS file*/
+
+    // Load unlocked pictures
 let unlockedPfps;
 
 try {
@@ -30,71 +30,79 @@ try {
     unlockedPfps = ["pbog", "pb1"];
 }
 
-// Remove invalid picture IDs
+    // Remove invalid picture IDs
 unlockedPfps = unlockedPfps.filter(id => pfpSources[id]);
 
-// Load active picture
+    // Load active picture
 let activePfp = localStorage.getItem("activePfp") || "pbog";
 
-// Make sure the active picture exists
+    // Make sure the active picture exists
 if (!pfpSources[activePfp]) {
     activePfp = "pbog";
 }
 
-// Make sure the active picture is unlocked
+    // Make sure the active picture is unlocked
 if (!unlockedPfps.includes(activePfp)) {
     unlockedPfps.push(activePfp);
 }
 
-// Save corrected data
+    // Save corrected data
 localStorage.setItem("unlockedPfps", JSON.stringify(unlockedPfps));
 localStorage.setItem("activePfp", activePfp);
 
-// Currently selected picture in purchase modal
+    // Currently selected picture in purchase modal
 let selectedPfpId = null;
 
 
-// ==========================================
 // POINTS
-// ==========================================
+/*Pulls the current points, updates the counter after a purchase and saves the point data in local storage
 
-// Get current points
-function getPoints() {
-    let points = localStorage.getItem("points");
+    // Get current points
+    /*gets the amount of points*/
+    function getPoints() {
+        let points = localStorage.getItem("points");
 
-    if (points === null) {
-        points = 1;
-        localStorage.setItem("points", points);
+        if (points === null) {
+            points = 1;
+            localStorage.setItem("points", points);
+        }
+
+        points = Number(points);
+
+        return Number.isFinite(points) ? Math.max(0, points) : 0;
     }
 
-    points = Number(points);
 
-    return Number.isFinite(points) ? Math.max(0, points) : 0;
-}
-
-
-// Update all point counters
-function updatePointCounters() {
-    document.querySelectorAll(".point-counter").forEach(counter => {
-        counter.textContent = getPoints();
-    });
-}
+    // Update all point counters
+    /*updates the point counter*/
+    function updatePointCounters() {
+        document.querySelectorAll(".point-counter").forEach(counter => {
+            counter.textContent = getPoints();
+        });
+    }
 
 
-// Save points
-function savePoints(newPoints) {
-    newPoints = Math.max(0, Number(newPoints) || 0);
+    // Save points
+    /* Saves the updated number of points. after a purchase,
+       ensures it's not a negative number and stores it in
+       localStorage as well as updates all relevant counters and elements*/
+    function savePoints(newPoints) {
+        newPoints = Math.max(0, Number(newPoints) || 0);
 
-    localStorage.setItem("points", String(newPoints));
+        localStorage.setItem("points", String(newPoints));
 
-    updatePointCounters();
-    updateLocks();
-}
+        updatePointCounters();
+        updateLocks();
+    }
 
 
-// ==========================================
+
+
 // UPDATE PROFILE PICTURES
-// ==========================================
+/* Updates all profile pictures on the website.
+   Finds the asset belonging to the  active profile picture.
+   Checks that it exists and updates all profile picture
+   elements to display the correct image. */
 
 function updateProfilePictures() {
     const picture = pfpSources[activePfp];
@@ -112,9 +120,12 @@ function updateProfilePictures() {
 }
 
 
-// ==========================================
+
+
 // UPDATE LOCK ICONS
-// ==========================================
+/* Checks which pictures are selected, unlocked, purchasable
+   or still too expensive then displays the correct icon based
+   on each picture's status. */
 
 function updateLocks() {
     const points = getPoints();
@@ -151,9 +162,13 @@ function updateLocks() {
 }
 
 
-// ==========================================
+
+
 // SELECT PROFILE PICTURE
-// ==========================================
+/* Selects the chosen profile picture.
+   Checks that the picture exists, sets it as the active profile picture
+   and saves the selection in localStorage.
+   Updates the profile pictures and lock icons on the page. */
 
 function selectPfp(pfpId) {
     if (!pfpSources[pfpId]) return;
@@ -167,9 +182,12 @@ function selectPfp(pfpId) {
 }
 
 
-// ==========================================
+
 // OPEN PROFILE PICTURE MODAL
-// ==========================================
+/* Opens the profile picture purchase modal.
+   Updates the picture preview, price and current points.
+   If the picture is already unlocked, selects it immediately.
+   Otherwise, checks if you can afford it and shows the correct modal. */
 
 function openPfpModal(pfpId) {
 
@@ -242,9 +260,13 @@ function openPfpModal(pfpId) {
 }
 
 
-// ==========================================
-// BUY / UNLOCK PROFILE PICTURE
-// ==========================================
+
+
+//UNLOCK PROFILE PICTURE
+/* Handles purchasing a profile picture.
+   Checks if you have enough points, deducts the cost,
+   unlocks the picture and makes it your active profile picture.
+   Saves everything so your purchase is remembered. */
 
 const unlockButton = document.getElementById("unlockpfp");
 
@@ -296,10 +318,11 @@ if (unlockButton) {
 }
 
 
-// ==========================================
-// CLICK LOCK BUTTONS
-// ==========================================
 
+
+//CLICK LOCK BUTTONS
+/* Registers when the "lock" button is interacted with,
+   looks for the correct image id and opens the relevant modal*/
 document.querySelectorAll(".lock-button-pb").forEach(button => {
 
     button.addEventListener("click", function () {
@@ -316,9 +339,11 @@ document.querySelectorAll(".lock-button-pb").forEach(button => {
 });
 
 
-// ==========================================
-// CLOSE MODALS
-// ==========================================
+
+
+//CLOSE MODALS
+/*Runs the "command" that registers when the buttons responsible
+  for closing modals are interacted with*/
 
 document.querySelectorAll(".closeModal").forEach(button => {
 
@@ -333,20 +358,31 @@ document.querySelectorAll(".closeModal").forEach(button => {
 });
 
 
-// ==========================================
-// INITIALIZE
-// ==========================================
+
+
+// UPDATE
+/* Updates all data relating to the profile picture system,
+    so it's all as up to date as possible. Also ensure that
+    it always loads*/
 
 updatePointCounters();
 updateProfilePictures();
 updateLocks();
 
 
-// ==========================================
-// DEVELOPER TOOLS
-// ==========================================
 
-// Set points
+
+
+
+
+
+//DEVELOPER COMMANDS
+/* These functions are ONLY meant for testing.
+ You can run them in the browser's developer console.
+ They let you test the check-in system without
+ having to wait until the next calendar day.*/
+
+// SET POINTS
 function devSetPoints(amount) {
     if (!Number.isFinite(Number(amount)) || Number(amount) < 0) {
         console.error("Enter a valid point amount.");
@@ -357,17 +393,8 @@ function devSetPoints(amount) {
     console.log("Points set to:", getPoints());
 }
 
-// Add points
-function devAddPoints(amount) {
-    devSetPoints(getPoints() + Number(amount));
-}
 
-// Remove points
-function devRemovePoints(amount) {
-    devSetPoints(Math.max(0, getPoints() - Number(amount)));
-}
-
-// Reset everything
+// RESET ALL THINGS PB
 function devReset() {
     savePoints(0);
 
@@ -385,7 +412,7 @@ function devReset() {
     console.log("Developer reset complete!");
 }
 
-// Show current game data
+// CURRENT GAME DATA
 function devStatus() {
     console.log({
         points: getPoints(),

@@ -384,13 +384,10 @@ function resetSwipe() {
  They let you test the check-in system without
  having to wait until the next calendar day.*/
 
-//--------------------------------------
-
 // DEV COMMAND 1: resetCheckin()
 /* Removes today's check-in date.
    This unlocks the swipe button so you can test again.
    It does NOT remove your points or streak.*/
-
 function resetCheckin() {
 
     // Remove the saved check-in date.
